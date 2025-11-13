@@ -90,4 +90,25 @@ int init_aconfig_path()
     return 0;
 }
 
+#define HISTORY_FILE_NAME ".sell_history"
+static char history_path[PATH_MAX_LEN];
+
+int init_history_path()
+{
+    const char *home = getenv("HOME");
+    if (home == NULL)
+    {
+        fprintf(stderr, "Could not determine home directory.\n");
+        return -1;
+    }
+    snprintf(history_path, sizeof(history_path), "%s/%s", home, HISTORY_FILE_NAME);
+
+    if (history_path == NULL) {
+        fprintf(stderr, "Could not determine history file path.\n");
+        return -1;
+    }
+
+    return 0;
+}
+
 #endif

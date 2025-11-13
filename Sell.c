@@ -132,6 +132,8 @@ int main()
 
     init_aconfig_path();
 
+    init_history_path();
+
     load_functions_from_config();
 
     load_aliases_from_config();
@@ -140,18 +142,23 @@ int main()
 
     using_history();
 
+    read_history(history_path);
+
+    stifle_history(100);
+
     char *line;
     char *args[MAX_ARGS]; 
     pid_t pid;
     int status;
 
-    while(2)
+    while(1)
     {
         char cwd[100];
         getcwd(cwd, sizeof(cwd));
         char prompt[sizeof(cwd) + 3];
         sprintf(prompt, "%s > ", cwd);
         line = readline(prompt);
+        add_history(line);
 
         if (!line) {
             printf("\n");
@@ -198,7 +205,7 @@ int main()
 
         printf("\n");
 
-        add_history(line);
+        write_history(history_path);
 
         free(line);
     }
